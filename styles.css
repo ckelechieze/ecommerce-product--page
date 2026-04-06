@@ -282,6 +282,13 @@ button img {
     display: none;
 }
 
+/*@media for lightbox to show only on desktop*/
+@media (max-width: 767px) {
+  .lightbox {
+    display: none !important;
+  }
+}
+
 /*media query for desktop*/
 @media (min-width: 768px) {
     body {
