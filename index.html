@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | E-commerce product page</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+
+  <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+
+    <div class="overlay"></div>
+
+   <!--nav-bar-->
+    <nav>
+      <div class="menu-logo">
+        <img src="./images/icon-menu.svg" alt="menu icon" class="menu">
+        <img src="./images/logo.svg" alt="logo" class="logo">
+      </div>
+
+      <ul class="drop-down">
+        <li><strong>Collections</strong></li>
+        <li><strong>Men</strong></li>
+        <li><strong>Women</strong></li>
+        <li><strong>About</strong></li>
+        <li><strong>Contact</strong></li>
+    </ul>
+
+      <div class="cart-profile">
+        <div class="cart-icon">
+          <img src="./images/icon-cart.svg" alt="cart icon">
+          <span class="cart-badge">0</span>
+        </div>
+        <img src="./images/image-avatar.png" alt="profile picture">
+      </div>
+    </nav>  
+
+    <hr>
+
+   <!--main-container-->
+    <div class="main-container">
+     <div class="image-box">
+      <img src="./images/image-product-1.jpg" alt="product-1" class="product1">
+      <img src="./images/icon-previous.svg" alt="previous" class="previous">
+      <img src="./images/icon-next.svg" alt="next" class="next">
+
+     <!--thumbnails-->
+      <div class="thumbnails">
+       <img src="./images/image-product-1-thumbnail.jpg" alt="">
+       <img src="./images/image-product-2-thumbnail.jpg" alt="">
+       <img src="./images/image-product-3-thumbnail.jpg" alt="">
+       <img src="./images/image-product-4-thumbnail.jpg" alt="">
+      </div>
+     </div>
+     
+     <!--cart-box-->
+     <div class="cart-box">
+      <h4>Cart</h4>
+      <hr>
+
+      <div class="cart-empty">Your cart is empty
+      </div>
+
+      <div class="cart-filled">
+        <div class="cart-filled-price">
+          <img src="./images/image-product-1-thumbnail.jpg" alt="image1" class="product1-thumbnail">
+          <p>Fall Limited Edition Sneakers $125.00 x 3 <strong>$375.00</strong></p>
+          <img src="./images/icon-delete.svg" alt="delete" class="delete">
+        </div>
+        <button>Checkout</button>
+      </div>
+     </div>
+     
+     <!--main-->
+     <div class="main">
+      <p class="company-name">
+        SNEAKER COMPANY
+      </p>
+
+      <h1 class="product-heading">
+        Fall Limited Edition Sneakers
+      </h1>
+
+      <p class="product-description">
+        These low-profile sneakers are your perfect casual wear companion. Featuring a druable rubber outer side, they'll withstand everything the weather can offer.
+      </p>
+
+      <div class="price">
+        <p class="current-price"><strong>$125.00</strong><span class="discount">50%</span></p>
+        <p class="old-price">$250.00</p>
+      </div>
+
+      <div class="plus-minus-button">
+        <div class="plus-minus">
+        <img src="./images/icon-minus.svg" alt="" class="minus">
+        <p><strong>0</strong></p>
+        <img src="./images/icon-plus.svg" alt="" class="plus">
+      </div>
+      <button class="cart"><img src="./images/icon-cart.svg" alt="cart">Add to cart</button>
+      </div>
+    </div>
+    </div>
+
+  </div>
+
+  <!--light-box-->
+  <div class="lightbox hidden">
+    <img src="./images/icon-close.svg" alt="close" class="close-d">
+
+    <div class="lightbox-contents">
+      <img src="./images/image-product-1.jpg" alt="product1" class="lightbox-image">
+      <img src="./images/icon-next.svg" alt="next" class="next-d">
+      <img src="./images/icon-previous.svg" alt="previous" class="previous-d">
+
+     <div class="lightbox-thumbnails">
+       <img src="./images/image-product-1-thumbnail.jpg" alt="">
+       <img src="./images/image-product-2-thumbnail.jpg" alt="">
+       <img src="./images/image-product-3-thumbnail.jpg" alt="">
+       <img src="./images/image-product-4-thumbnail.jpg" alt="">
+     </div>
+    </div>
+  </div>
+  
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+  <!--JS codes-->
+  <script>
+    const menu = document.querySelector('.menu');
+    const dropDown = document.querySelector('.drop-down');
+    const overlay = document.querySelector('.overlay');
+    const logo = document.querySelector('.logo');
+    const mainImage = document.querySelector('.product1');
+    const thumbnails = document.querySelectorAll('.thumbnails img');
+    const previousBtn = document.querySelector('.previous');
+    const nextBtn = document.querySelector('.next');
+    const dropDownItems = document.querySelectorAll('.drop-down li');
+    const addToCartBtn = document.querySelector('.cart');
+    const quantityDisplay = document.querySelector('.plus-minus p strong');
+    const cartEmpty = document.querySelector('.cart-empty');
+    const cartFilled = document.querySelector('.cart-filled');
+    const cartText = document.querySelector('.cart-filled p');
+    const minusBtn = document.querySelector('.minus');
+    const plusBtn = document.querySelector('.plus');
+    const cartBox = document.querySelector('.cart-box');
+    const cartBadge = document.querySelector('.cart-badge');
+    const thumbNails = document.querySelectorAll('.lightbox-thumbnails img');
+    const lightBoxCloseBtn = document.querySelector('.close-d');
+    const lightBox = document.querySelector('.lightbox');
+    const lightBoxImage = document.querySelector('.lightbox-image');
+    const nextButton = document.querySelector('.next-d');
+    const previousButton = document.querySelector('.previous-d');
+
+    let currentIndex = 0;
+
+    menu.addEventListener("click", () => {
+      dropDown.classList.toggle('show')
+      overlay.classList.toggle('show');
+      logo.classList.toggle('hide');
+
+    if(dropDown.classList.contains('show')) {
+      menu.src = "images/icon-close.svg"
+    } else {
+      menu.src = "images/icon-menu.svg"
+    }
+    })
+
+    overlay.addEventListener("click", () => {
+      dropDown.classList.remove('show');
+      overlay.classList.remove('show');
+      menu.src = "images/icon-menu.svg";
+    });
+
+    /*thumbnails*/
+    thumbnails.forEach((thumb, index) => {
+      thumb.addEventListener("click", () => {
+        mainImage.src = `./images/image-product-${index + 1}.jpg`;
+
+        thumbnails.forEach(t => t.classList.remove('active'));
+
+        thumb.classList.add('active');
+      })
+    })
+
+    /*clicking on next/previous*/
+    nextBtn.addEventListener('click', () => {
+      currentIndex++;
+
+      if(currentIndex > 3) {
+        currentIndex = 0;
+      }
+
+      mainImage.src = `./images/image-product-${currentIndex + 1}.jpg`
+    })
+
+    previousBtn.addEventListener('click', () => {
+    currentIndex--;
+
+    if (currentIndex < 0) {
+    currentIndex = 3;
+    }
+
+    mainImage.src = `./images/image-product-${currentIndex + 1}.jpg`;
+});
+
+/*active dropdown*/
+dropDownItems.forEach(item => {
+  item.addEventListener('click', () => {
+    dropDownItems.forEach(i => i.classList.remove('active'));
+
+    item.classList.add('active')
+  });
+});
+
+//plus and minus buttons
+let quantity = 0;
+plusBtn.addEventListener('click', () => {
+  quantity++;
+  quantityDisplay.textContent = quantity;
+  cartBadge.textContent = quantity;
+})
+
+minusBtn.addEventListener('click', () => {
+  quantity--;
+  quantityDisplay.textContent = quantity;
+  cartBadge.textContent = quantity;
+})
+
+/*adding to cart*/
+addToCartBtn.addEventListener('click', () => {
+  let quantity = parseInt(quantityDisplay.textContent);
+
+  if (quantity === 0) {
+    cartBox.style.display = 'block';
+    cartEmpty.classList.remove('hidden');
+    cartFilled.classList.add('hidden');
+    return;
+  }
+
+  let price = 125;
+  let total = price * quantity;
+
+  //update cart text
+  cartText.innerHTML = `Fall Limited Edition Sneakers $${price}.00 x ${quantity} <strong>$${total}.00</strong>`
+
+  //show cartbox
+  cartBox.style.display = 'block';
+  //show filled cart, hide empty
+  cartEmpty.classList.add('hidden')
+  cartFilled.classList.remove('hidden')
+});
+
+//lightbox thumnails
+thumbNails.forEach(img => {
+  img.addEventListener('click', () => {
+    //remove active from all
+    thumbNails.forEach(t => t.classList.remove('active'))
+
+    //add active to the clicked one
+    img.classList.add('active')
+  })
+})
+
+//closing the lightbox
+lightBoxCloseBtn.addEventListener('click', () => {
+  lightBox.classList.add('hidden');
+})
+
+//click on main image to show lightbox
+mainImage.addEventListener('click', () => {
+  lightBox.classList.remove('hidden');
+})
+
+//click on thumbNails to change lightbox image
+thumbNails.forEach((thumb, index) => {
+  thumb.addEventListener('click', () => {
+    lightBoxImage.src = `./images/image-product-${index + 1}.jpg`;
+  })
+})
+
+//clicking on next buttons on lightbox
+nextButton.addEventListener('click', () => {
+  currentIndex++;
+
+  if(currentIndex > 3) {
+    currentIndex = 0;
+  }
+
+  lightBoxImage.src = `./images/image-product-${currentIndex + 1}.jpg`;
+})
+
+//clicking on previous button on lightbox
+previousButton.addEventListener('click', () => {
+  currentIndex--;
+
+  if(currentIndex < 0) {
+    currentIndex = 3
+  }
+
+  lightBoxImage.src = `./images/image-product-${currentIndex + 1}.jpg`;
+})
+  </script>
+
+</body>
+</html>
