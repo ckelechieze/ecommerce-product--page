@@ -282,8 +282,10 @@ lightBoxCloseBtn.addEventListener('click', () => {
 
 //click on main image to show lightbox
 mainImage.addEventListener('click', () => {
-  lightBox.classList.remove('hidden');
-})
+  if (window.innerwidth >= 768) {
+    lightBox.classList.remove('hidden')
+  }
+});
 
 //click on thumbNails to change lightbox image
 thumbNails.forEach((thumb, index) => {
